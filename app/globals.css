@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --peach: #FF8C69;
+  --gold: #F5A623;
+  --mint: #52C9A0;
+  --sky: #60AEFF;
+  --lavender: #A78BFA;
+  --warm-white: #FEFDF9;
+  --warm-gray: #F7F5F0;
+}
+
+@layer base {
+  body {
+    background-color: #FEFDF9;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.5s ease forwards; }
+
+@keyframes breathe {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 16px rgba(96,174,255,.12), 0 0 0 32px rgba(96,174,255,.06);
+  }
+  50% {
+    transform: scale(1.15);
+    box-shadow: 0 0 0 24px rgba(96,174,255,.15), 0 0 0 48px rgba(96,174,255,.07);
+  }
+}
+.breathe-ring { animation: breathe 4s ease-in-out infinite; }
+
+@keyframes pulse-glow {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+.pulse-glow { animation: pulse-glow 2.5s ease-in-out infinite; }
